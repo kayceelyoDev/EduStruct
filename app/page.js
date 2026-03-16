@@ -216,7 +216,7 @@ function TableBlockEditor({ block, onChange, onSetSelection, currentSel }) {
                     <textarea 
                       value={cell}
                       onChange={(e) => handleCellChange(rIdx, cIdx, e.target.value)}
-                      onMouseUp={(e) => {
+                      onSelect={(e) => {
                         const start = e.target.selectionStart;
                         const end = e.target.selectionEnd;
                         if (start !== end) {
@@ -346,7 +346,7 @@ function EditableCell({ value, onChange, sectionId }) {
                 className="w-full text-sm text-slate-700 border border-slate-200 rounded-lg p-3 min-h-[100px] outline-none focus:border-emerald-400 focus:ring-2 focus:ring-emerald-50 transition-all font-sans"
                 value={block.content}
                 onChange={(e) => handleBlockChange(idx, { ...block, content: e.target.value })}
-                onMouseUp={(e) => {
+                onSelect={(e) => {
                    const start = e.target.selectionStart;
                    const end = e.target.selectionEnd;
                    if (start !== end) setSel({ text: block.content.substring(start, end), start, end, blockIdx: idx });
